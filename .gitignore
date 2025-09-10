@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual Environment
+.venv/
+
+# Flask instance folder
+instance/
+*.db
+
+# Environment variables
+.env
+
+# Logs
+*.log
+*.out
+
+# VS Code
+.vscode/
+
+

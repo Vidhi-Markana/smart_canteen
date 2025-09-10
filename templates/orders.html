@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Canteen - All Orders</title>
+    <link rel="stylesheet" href="css/user.css" />
+    <style>
+      h2 {
+        margin-bottom: 1rem;
+        color: #264653;
+      }
+      .orders {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.2rem;
+      }
+      .order-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1rem 1.2rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease;
+      }
+      .order-card:hover {
+        transform: translateY(-3px);
+      }
+      .order-card h3 {
+        margin: 0 0 0.5rem;
+        color: #2a9d8f;
+      }
+      .order-meta {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 0.5rem;
+      }
+      .order-items {
+        margin: 0.5rem 0;
+        padding-left: 1.2rem;
+      }
+      .order-items li {
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .status {
+        font-weight: bold;
+        margin-top: 0.5rem;
+      }
+      .status.pending {
+        color: #e9c46a;
+      }
+      .status.completed {
+        color: #2a9d8f;
+      }
+      .status.canceled {
+        color: #e76f51;
+      }
+      .total {
+        margin-top: 0.5rem;
+        font-size: 1rem;
+        color: #264653;
+        font-weight: bold;
+      }
+      .empty {
+        text-align: center;
+        color: #888;
+        margin-top: 2rem;
+        font-size: 1.1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="container">
+      <h1>Smart Canteen</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="orders.html" class="active">My Orders</a>
+        <a href="#" id="admin-link">Admin</a>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container">
+      <h2>All Orders</h2>
+      <div id="orders-container" class="orders"></div>
+      <p id="empty-msg" class="empty" style="display: none">
+        No orders found 🍽️
+      </p>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="container footer">
+      <small>&copy; 2025 Smart Canteen</small>
+    </footer>
+
+    <script>
+      const API_BASE = "http://127.0.0.1:5000";
+
+      document.getElementById("admin-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        const token = localStorage.getItem("adminToken");
+        if (token) window.location.href = "./admin.html";
+        else window.location.href = "./admin-login.html";
+      });
+
+      function renderOrders(orders) {
+        const container = document.getElementById("orders-container");
+        const emptyMsg = document.getElementById("empty-msg");
+
+        if (!orders || orders.length === 0) {
+          emptyMsg.style.display = "block";
+          return;
+        }
+
+        emptyMsg.style.display = "none";
+        container.innerHTML = "";
+
+        orders.forEach((order) => {
+          const card = document.createElement("div");
+          card.className = "order-card";
+
+          card.innerHTML = `
+          <h3>Order #${order.id}</h3>
+          
+            ${order.items
+              .map((it) => `<li>${it.name} × ${it.quantity}</li>`)
+              .join("")}
+          </ul>
+          <p class="total">Total: ₹${order.total.toFixed(2)}</p>
+          <p class="status ${order.status}">Status: ${order.status}</p>
+        `;
+          container.appendChild(card);
+        });
+      }
+
+      async function fetchOrders() {
+        try {
+          const res = await fetch(`${API_BASE}/api/orders`);
+          if (!res.ok) throw new Error("Failed to fetch orders");
+          const orders = await res.json();
+          renderOrders(orders);
+        } catch (err) {
+          console.error(err);
+          document.getElementById("empty-msg").textContent =
+            "⚠️ Failed to load orders.";
+          document.getElementById("empty-msg").style.display = "block";
+        }
+      }
+
+      fetchOrders();
+    </script>
+  </body>
+</html>

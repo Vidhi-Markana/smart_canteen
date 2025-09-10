@@ -1,0 +1,245 @@
+  /* Reset & base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background: #f9fafb;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* Container */
+  .container {
+    width: 95%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 2px solid #eee;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+  }
+
+  header nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #3498db;
+    font-weight: 500;
+  }
+
+  header nav a:hover {
+    color: #1d6fa5;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    background: #ffffff;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Grid layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+  }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card h3 {
+    padding: 0.8rem 1rem 0 1rem;
+  }
+
+  .card .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+  }
+
+  .card button {
+    display: block;
+    width: calc(100% - 2rem);
+    margin: 0.8rem auto 1rem;
+    padding: 0.6rem;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .card button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  .card button:hover:not(:disabled) {
+    background: #1d6fa5;
+  }
+
+  /* Cart */
+  aside {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .cart-item:last-child {
+    border-bottom: none;
+  }
+
+  .cart-item input {
+    width: 60px;
+    padding: 0.4rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+  }
+
+  .cart-item button {
+    padding: 0.3rem 0.6rem;
+    background: #e74c3c;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* Forms */
+  input, select {
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  button {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: none;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #1d6fa5;
+  }
+
+  button.danger {
+    background: #e74c3c;
+  }
+
+  button.secondary {
+    background: #95a5a6;
+  }
+
+  /* Tables (Admin) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  table th, table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+
+  table th {
+    background: #f1f1f1;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 2rem;
+    padding: 1rem 0;
+    border-top: 2px solid #eee;
+    text-align: center;
+    color: #888;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+  }
+
+  .badge.pending {
+    background: #f1c40f;
+    color: #fff;
+  }
+
+  .badge.completed {
+    background: #2ecc71;
+    color: #fff;
+  }
+
+  .badge.canceled {
+    background: #e74c3c;
+    color: #fff;
+  }
